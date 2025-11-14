@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: mini-render-clone
+    env: docker
+    plan: free
+    dockerfilePath: Dockerfile
+    startCommand: "npm start"
+    envVars:
+      - key: JWT_SECRET
+        value: "__SET_IN_RENDER_DASHBOARD__"
+      - key: NODE_ENV
+        value: "production"
+
+# Note: For the database, add a managed PostgreSQL from the Render dashboard
+# and set DATABASE_URL in the service environment variables. Avoid storing
+# production secrets in this file; prefer setting them in the Render dashboard.
+
+# Example: You can define a one-off job to run migrations after deploy. Some
+# users prefer running migrations manually via the Render dashboard's "Shell"
+# feature or by running the migration script locally. If you want a job entry
+# here, uncomment and adapt the block below (Render's schema may vary by
+# account; the safe approach is to run `npm run migrate` from the dashboard
+# shell or via a separate job/service configured in the Render UI).
+#
+#jobs:
+#  - name: migrate-db
+#    env: docker
+#    dockerfilePath: Dockerfile
+#    runCommand: "npm run migrate"
+#    envVars:
+#      - key: DATABASE_URL
+#        value: "__SET_IN_RENDER_DASHBOARD__"
+#      - key: JWT_SECRET
+#        value: "__SET_IN_RENDER_DASHBOARD__"
+
